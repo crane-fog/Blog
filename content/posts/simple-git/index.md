@@ -18,6 +18,8 @@ cd <repository-name>
 
 在该文件夹中安装 pre-commit 钩子
 
+> pre-commit 是一个用于在提交代码前自动运行格式整理和语法检查等操作的工具，安装参考[官方文档](https://pre-commit.com/#installation)，如果你的项目中没有使用（没有 .pre-commit-config.yaml 文件），**忽略该步即可**
+
 ```sh
 pre-commit install
 ```
@@ -75,38 +77,45 @@ git rebase origin/main
 
 在自己的分支上完成一个/一些功能之后：
 
-- 从远程拉取最新的`main`分支：
+1. 从远程拉取最新的`main`分支：
 
 ```sh
 git fetch origin main
 ```
 
-> 注意这条命令只是拉取远程 main 分支信息，不会更新本地 main 分支（不影响后面操作）
-> 如果要更新本地 main 分支：
+> 注意这条命令其实只是拉取远程 main 分支信息，不会更新本地 main 分支（不影响后面操作）
+>
+> 如果确实需要更新本地 main 分支：
+>
 > git checkout main
+>
 > git pull origin main
+>
 > git checkout -
+>
 > 即 切换到 main 分支 - 将远程 main 与本地 main 合并 - 切回
 
-- 将远程`main`分支的变更合并（变基）到当前分支：
+2. 将远程`main`分支的变更合并（变基）到当前分支：
 
 ```sh
 git rebase origin/main
 ```
 
-> 如果提示合并冲突，打开代码编辑器手动解决  
+> 如果提示合并冲突，打开代码编辑器手动解决
+>
 > 解决完成之后输入
+>
 > git rebase --continue
+
+3. 将自己的分支的最新状态推送到远程（需要加 --force-with-lease 强制推送，因为变基导致本地提交历史与远程不一致；vs可以在设置中勾选如图所示的选项，然后在提示推送失败时选择强制推送）
+
+```sh
+git push --force-with-lease
+```
 
 ![](1.png)
 
-- 将自己的分支的最新状态推送到远程（要加 -f 强制推送，因为变基导致本地提交历史与远程不一致；vs可以在设置中勾选如图所示的选项，然后在提示推送失败时选择强制推送）
-
-```sh
-git push -f
-```
-
-- 在 github 网页上创建一个 Pull Request，将自己的分支合并到`main`分支，等待组长审核
+4. 在 github 网页上创建一个 Pull Request，将自己的分支合并到`main`分支，等待组长审核
 
 ## VS 中部分图形界面翻译解释
 
