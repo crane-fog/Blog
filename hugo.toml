@@ -3,6 +3,8 @@ locale = 'zh-cn'
 title = 'Heai Blog'
 theme = 'hugo-theme-stack'
 
+enableGitInfo = true
+
 [markup]
   [markup.highlight]
     noClasses = true

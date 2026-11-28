@@ -1,6 +1,5 @@
 +++
 date = '2026-09-23T10:41:13+08:00'
-lastmod = '2026-10-02T23:14:30+08:00'
 title = 'k8s 学习笔记'
 weight = -1
 categories = ['Ops']

@@ -101,6 +101,12 @@ main() {
     npm ci
   fi
 
+  # 关闭路径转义与浅克隆
+  git config core.quotepath false
+  if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+    git fetch --unshallow
+  fi
+
   # Build the project
   echo "Building the project..."
   hugo build --gc --minify
