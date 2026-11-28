@@ -1,0 +1,46 @@
+/* Chroma syntax highlighting: GitHub Light (for minimalist light code blocks) */
+
+.chroma {
+    color: #24292f;
+    background-color: transparent;
+    -webkit-text-size-adjust: none;
+
+    .err { color: #f6f8fa; background-color: #82071e; }
+    .lnlinks { outline: none; text-decoration: none; color: inherit; }
+    .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+    .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+    .hl { background-color: #eaeef2; }
+    .lnt, .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #6e7781; }
+    .line { display: flex; }
+
+    /* Keywords */
+    .k, .kc, .kd, .kn, .kp, .kr, .kt { color: #cf222e; }
+
+    /* Names */
+    .na, .nc, .nx, .p { color: #1f2328; }
+    .no, .nd, .nt { color: #0550ae; }
+    .ni, .nb, .nf, .fm { color: #6639ba; }
+    .nl { color: #900; font-weight: bold; }
+    .nn { color: #24292e; }
+    .bp { color: #6a737d; }
+    .nv, .vc, .vg, .vi, .vm { color: #953800; }
+
+    /* Strings & Literals */
+    .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1 { color: #0a3069; }
+    .ss { color: #032f62; }
+    .m, .mb, .mf, .mh, .mi, .il, .mo { color: #0550ae; }
+
+    /* Operators */
+    .o, .ow, .or { color: #0550ae; }
+
+    /* Comments */
+    .c, .ch, .cm, .c1, .cs, .cp, .cpf { color: #57606a; }
+
+    /* Diff / Generic */
+    .gd { color: #82071e; background-color: #ffebe9; }
+    .ge { color: #1f2328; font-style: italic; }
+    .gi { color: #116329; background-color: #dafbe1; }
+    .go { color: #57606a; }
+    .gs { font-weight: bold; }
+    .gl { text-decoration: underline; }
+}

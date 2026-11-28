@@ -1,0 +1,436 @@
+/*
+ * Minimalist Markdown rendering style for .article-content
+ * Inspired by Jekyll Minima 2.5, with Stack light/dark scheme compatibility.
+ */
+
+:root {
+    --md-font-family:
+        "LXGW WenKai GB Screen", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", sans-serif;
+    --md-code-font-family:
+        Consolas, "JetBrains Mono", Menlo, Monaco, "Courier New", monospace;
+
+    --md-text-color: #111111;
+    --md-muted-color: #6a737d;
+    --md-heading-color: #111111;
+
+    --md-link-color: #2a7ae2;
+    --md-link-hover-color: #1756a9;
+    --md-link-visited-color: #1756a9;
+
+    --md-border-color: #e8e8e8;
+    --md-blockquote-border-color: #dcdcdc;
+    --md-blockquote-text-color: #666666;
+
+    --md-code-bg: #f6f8fa;
+    --md-code-text: #24292f;
+    --md-code-border: #e5e7eb;
+    --md-code-lang-color: #6e7781;
+
+    --md-copy-btn-bg: rgba(255, 255, 255, 0.85);
+    --md-copy-btn-bg-hover: #eaeef2;
+    --md-copy-btn-border: #d0d7de;
+    --md-copy-btn-text: #57606a;
+
+    --md-table-header-bg: #f5f5f5;
+    --md-table-zebra-bg: #fafafa;
+    --md-hr-color: #e8e8e8;
+
+    &[data-scheme="dark"] {
+        --md-text-color: rgba(255, 255, 255, 0.88);
+        --md-muted-color: #9aa0a6;
+        --md-heading-color: rgba(255, 255, 255, 0.94);
+
+        --md-link-color: #58a6ff;
+        --md-link-hover-color: #79c0ff;
+        --md-link-visited-color: #79c0ff;
+
+        --md-border-color: #3a3d42;
+        --md-blockquote-border-color: #525760;
+        --md-blockquote-text-color: rgba(255, 255, 255, 0.68);
+
+        --md-code-bg: #26292e;
+        --md-code-text: #e6edf3;
+        --md-code-border: #3a3f47;
+        --md-code-lang-color: #8b949e;
+
+        --md-copy-btn-bg: rgba(48, 54, 61, 0.85);
+        --md-copy-btn-bg-hover: #3c434d;
+        --md-copy-btn-border: #484f58;
+        --md-copy-btn-text: #c9d1d9;
+
+        --md-table-header-bg: #36393f;
+        --md-table-zebra-bg: rgba(255, 255, 255, 0.03);
+        --md-hr-color: #44484e;
+    }
+}
+
+.article-content {
+    font-family: var(--md-font-family);
+    font-size: 1.6rem;
+    line-height: 1.65;
+    color: var(--md-text-color);
+
+    /* Paragraphs */
+    & > p,
+    p {
+        margin: 0 0 1em 0;
+    }
+
+    & > :last-child {
+        margin-bottom: 0;
+    }
+
+    /* Headings: remove Stack's left accent bar & negative margin */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-inline-start: 0;
+        padding-inline-start: 0;
+        border-inline-start: none;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--md-heading-color);
+        margin-top: 1.5em;
+        margin-bottom: 0.6em;
+
+        &:first-child {
+            margin-top: 0;
+        }
+
+        a.header-anchor {
+            left: calc(var(--card-padding) * -1);
+            width: var(--card-padding);
+            color: var(--md-muted-color);
+            text-decoration: none;
+            box-shadow: none;
+
+            &:visited {
+                color: var(--md-muted-color);
+            }
+
+            &:hover {
+                color: var(--md-heading-color);
+                text-decoration: none;
+            }
+        }
+    }
+
+    h1 {
+        font-size: 2.4rem;
+    }
+    h2 {
+        font-size: 2.1rem;
+    }
+    h3 {
+        font-size: 1.85rem;
+    }
+    h4 {
+        font-size: 1.65rem;
+    }
+    h5 {
+        font-size: 1.5rem;
+    }
+    h6 {
+        font-size: 1.4rem;
+        color: var(--md-muted-color);
+    }
+
+    /* Links: plain Minima blue + underline on hover, remove Stack box-shadow fill */
+    a,
+    a.link {
+        color: var(--md-link-color);
+        text-decoration: none;
+        box-shadow: none;
+        transition: color 0.15s ease;
+
+        &:visited {
+            color: var(--md-link-visited-color);
+        }
+
+        &:hover {
+            color: var(--md-link-hover-color);
+            text-decoration: underline;
+            box-shadow: none;
+        }
+    }
+
+    /* Lists */
+    ul,
+    ol {
+        margin: 0 0 1em 0;
+        padding-left: 1.6em;
+
+        ul,
+        ol {
+            margin-top: 0.25em;
+            margin-bottom: 0;
+        }
+    }
+
+    li {
+        margin: 0.25em 0;
+
+        > p {
+            margin: 0.4em 0;
+
+            &:first-child {
+                margin-top: 0;
+            }
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    /* Reset Stack's full-bleed negative margins */
+    blockquote,
+    figure,
+    .highlight,
+    pre,
+    .gallery,
+    .table-wrapper,
+    .s_video_simple {
+        margin-left: 0;
+        margin-right: 0;
+        width: auto;
+    }
+
+    .video-wrapper {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+    }
+
+    /* Blockquotes: plain left gray line, transparent background */
+    blockquote {
+        margin: 1.2em 0;
+        padding: 0.15em 0 0.15em 1em;
+        background-color: transparent;
+        border-inline-start: 4px solid var(--md-blockquote-border-color);
+        color: var(--md-blockquote-text-color);
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    /* Keep GitHub-style alert blockquotes readable with clean padding */
+    blockquote.alert {
+        padding: 0.8em 1em;
+        border-radius: 4px;
+    }
+
+    /* Inline code */
+    code {
+        font-family: var(--md-code-font-family);
+        font-size: 0.875em;
+        color: var(--md-code-text);
+        background-color: var(--md-code-bg);
+        border: 1px solid var(--md-code-border);
+        border-radius: 3px;
+        padding: 1px 5px;
+    }
+
+    /* Standalone pre (non-highlighted) */
+    pre {
+        margin: 1.2em 0;
+        padding: 1rem 1.2rem;
+        background-color: var(--md-code-bg);
+        color: var(--md-code-text);
+        border: 1px solid var(--md-code-border);
+        border-radius: 4px;
+        font-family: var(--md-code-font-family);
+        font-size: 1.35rem;
+        line-height: 1.5;
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        word-wrap: normal;
+
+        code {
+            color: inherit;
+            border: none;
+            background: none;
+            padding: 0;
+            font-size: inherit;
+            white-space: pre;
+            word-break: normal;
+            word-wrap: normal;
+        }
+    }
+
+    /* Highlighted code blocks */
+    .highlight {
+        position: relative;
+        margin: 1.2em 0;
+        padding: 0;
+        background-color: var(--md-code-bg);
+        border: 1px solid var(--md-code-border);
+        border-radius: 4px;
+        overflow: hidden;
+
+        pre,
+        pre.chroma {
+            margin: 0;
+            padding: 2.8rem 1.2rem 1rem 1.2rem;
+            background-color: transparent;
+            color: var(--md-code-text);
+            border: none;
+            border-radius: 0;
+            font-family: var(--md-code-font-family);
+            font-size: 1.35rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre;
+            word-break: normal;
+            word-wrap: normal;
+        }
+
+        pre code {
+            border: none;
+            background: none;
+            padding: 0;
+            font-size: inherit;
+            color: inherit;
+            white-space: pre;
+            word-break: normal;
+            word-wrap: normal;
+        }
+
+        /* Top-left language label */
+        code[data-lang]:not([data-lang=""]):not(
+                [data-lang="fallback"]
+            )::before {
+            content: attr(data-lang);
+            position: absolute;
+            top: 6px;
+            left: 12px;
+            font-family: var(--md-font-family);
+            font-size: 1.2rem;
+            line-height: 1.4;
+            color: var(--md-code-lang-color);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Top-right copy button (light/dark adaptive) */
+        .copyCodeButton {
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            z-index: 2;
+            padding: 2px 8px;
+            font-family: var(--md-font-family);
+            font-size: 1.2rem;
+            line-height: 1.4;
+            color: var(--md-copy-btn-text);
+            background-color: var(--md-copy-btn-bg);
+            border: 1px solid var(--md-copy-btn-border);
+            border-radius: 3px;
+            box-shadow: none;
+            cursor: pointer;
+            opacity: 0.75;
+            transition:
+                opacity 0.15s ease,
+                background-color 0.15s ease;
+
+            &:hover {
+                opacity: 1;
+                background-color: var(--md-copy-btn-bg-hover);
+            }
+        }
+
+        &:hover .copyCodeButton {
+            opacity: 1;
+        }
+    }
+
+    /* Tables */
+    .table-wrapper {
+        padding: 0;
+        margin: 1.2em 0;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border-spacing: 0;
+        margin-bottom: 0;
+        font-size: 0.94em;
+        border: 1px solid var(--md-border-color);
+    }
+
+    th,
+    td {
+        padding: 6px 12px;
+        border: 1px solid var(--md-border-color);
+        text-align: left;
+    }
+
+    th {
+        background-color: var(--md-table-header-bg);
+        font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+        background-color: var(--md-table-zebra-bg);
+    }
+
+    /* Horizontal rule */
+    hr {
+        width: 100%;
+        height: 1px;
+        margin: 1.8em 0;
+        background: var(--md-hr-color);
+        border: 0;
+        opacity: 1;
+    }
+
+    /* Figures & images */
+    figure {
+        margin: 1.2em 0;
+    }
+
+    img {
+        border-radius: 2px;
+    }
+}
+
+/* Homepage article list title & subtitle: slightly smaller than default */
+.article-list .article-title {
+    font-size: 2rem;
+
+    @include respond(xl) {
+        font-size: 2.1rem;
+    }
+}
+
+.article-list .article-subtitle {
+    font-size: 1.6rem;
+
+    @include respond(xl) {
+        font-size: 1.7rem;
+    }
+}
+
+/* Reserve right-side breathing room on pages without a right sidebar (e.g. homepage) */
+.container.extended.main-container:not(:has(.right-sidebar)) {
+    @include respond(lg) {
+        padding-right: calc(var(--container-padding) + 6%);
+    }
+
+    @include respond(xl) {
+        padding-right: calc(var(--container-padding) + 8%);
+    }
+}
